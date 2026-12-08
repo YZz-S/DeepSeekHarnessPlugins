@@ -30,12 +30,14 @@
 
 ## 两种挂法
 
-每个插件都同时支持（二选一）：
+2026-10-11 批次的插件同时支持（二选一）：
 
 1. **安装为 dsh.bundle（推荐，随 dsh 常驻）**：见上表 `dsh plugin` 命令；内部转发 pnpm，profile 首次使用自动初始化。
 2. **动态 cordis_define（临时）**：在 dsh 会话里用 Cordis 工具粘贴 `host.js`(Host 半边)，双半边插件再加 `client.js`（Client 半边）；进程级存活，dsh 重启后要重.define。
 
-Client 半边生效需在页面批准一次；Host-only 插件（notifier、bili-summary）无需刷新页面。
+2026-12-08 新增的四个（exit-guard / perf-monitor / mcp-hermes-picks / feishu-channel）只提供 bundle 安装形态，Client 半边随包加载，不需要 `cordis_define`。
+
+Client 半边生效需在页面批准一次；Host-only 插件（notifier、bili-summary、mcp-hermes-picks、feishu-channel）无需刷新页面。
 
 ## 实测注记（2026-10-11 全量 + 2026-12-08 追加）
 
